@@ -2,7 +2,8 @@
 import { useState } from "react";
 import "./App.css";
 
-const AUTH_API = "http://localhost:5000/api/auth";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const AUTH_API = `${API_BASE_URL}/api/auth`;
 
 function Auth({ onAuthSuccess }) {
   const [mode, setMode] = useState("login");

@@ -17,8 +17,10 @@ import {
 
 import "./App.css";
 
-const API_URL = "http://localhost:5000/api/applications";
-const RESUME_API = "http://localhost:5000/api/resume/analyze";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+const API_URL = `${API_BASE_URL}/api/applications`;
+const RESUME_API = `${API_BASE_URL}/api/resume/analyze`;
 
 const INITIAL_FORM = {
   company: "",
@@ -101,7 +103,7 @@ function Dashboard({ token, user, onLogout, onUserUpdate }) {
       setProfileMessage("");
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/profile",
+        `${API_BASE_URL}/api/auth/profile`,
         {
           method: "PUT",
           headers: {
@@ -197,7 +199,7 @@ function Dashboard({ token, user, onLogout, onUserUpdate }) {
       setPasswordMessage("");
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/change-password",
+        `${API_BASE_URL}/api/auth/change-password`,
         {
           method: "PUT",
           headers: {
